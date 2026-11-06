@@ -1249,7 +1249,10 @@ jobs:
     #    Swift 的 AppUpdater.pickAsset / UpdateChecker.macAsset 按 `-qt` 排除，
     #    Qt 的 UpdateController::recommendedIndex 反过来优先挑它 —— 两条线各更各的，
     #    绝不互相串包（去掉 -qt 就等于让用户随机被推到另一条线上）。
-    runs-on: macos-14
+    # ★ GitHub 下线了 macos-14：job 在 1 秒内被取消，报
+    #   「The configuration 'macos-14-arm64-us-default' is not supported」，整轮结论变成
+    #   cancelled，而包和清单都是好的。schat.build 的签名线一直用 macos-15，这里跟它一致。
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -1459,7 +1462,7 @@ jobs:
         shell: bash
         # 静态构建下 TLS 后端 / QSQLITE / 图片格式 / QML 模块靠链接期导入，漏了不报任何
         # 编译或链接错误。这是 mac 这条腿唯一能证明它们真被链进来的地方。
-        # macos-14 是 arm64 runner，跑通用二进制的 arm64 那半。
+        # macos-15 是 arm64 runner，跑通用二进制的 arm64 那半。
         run: |
           set -euo pipefail
           bin="$BUILD_DIR/Coast.app/Contents/MacOS/Coast"
